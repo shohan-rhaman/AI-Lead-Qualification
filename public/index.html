@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Lead Qualification Engine</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow"><span class="dot"></span>Production Guardrails Active</p>
+          <h1>AI Lead Qualification Engine</h1>
+          <p class="subtitle">Idempotent intake, schema guardrail, fallback queue &amp; human approval</p>
+        </div>
+        <nav id="filters" class="filters" aria-label="Tier filters">
+          <button type="button" data-tier="" class="filter-btn active">All</button>
+          <button type="button" data-tier="hot" class="filter-btn">Hot</button>
+          <button type="button" data-tier="warm" class="filter-btn">Warm</button>
+          <button type="button" data-tier="cold" class="filter-btn">Cold</button>
+        </nav>
+      </header>
+
+      <section class="stats" aria-label="Lead summary">
+        <div class="stat-card">
+          <span class="stat-label">Visible Leads</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Hot Tier</span>
+          <strong id="stat-hot" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Needs Review</span>
+          <strong id="stat-review" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Approved</span>
+          <strong id="stat-approved" class="stat-value">0</strong>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Simulate Incoming Lead</h2>
+        <form id="lead-form" class="form-grid">
+          <input name="fullName" required placeholder="Full name" />
+          <input name="email" type="email" required placeholder="Email address" />
+          <input name="budgetAmount" type="number" min="0" placeholder="Budget (USD)" />
+          <input name="timeline" placeholder="Timeline (e.g. 30 days)" />
+          <textarea name="message" required rows="2" class="span-3" placeholder="Incoming lead message..."></textarea>
+          <button type="submit" class="btn-submit">Submit Lead</button>
+          <p id="form-note" class="note span-4"></p>
+        </form>
+      </section>
+
+      <section id="leads" class="leads-list" aria-label="Leads"></section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
